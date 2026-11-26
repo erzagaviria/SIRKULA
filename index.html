@@ -1,0 +1,691 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>SIRKULA</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+/* Layout: sticky top bar with role switcher; one role view visible at a time; sections as stacked bands with a 12-col content grid */
+:root{
+  --bg:#F8FAFC; --surface:#FFFFFF; --surface2:#F1F5F9; --ink:#0F172A; --muted:#5B6B80; --line:#E2E8F0;
+  --em:#059669; --em-ink:#FFFFFF; --em-soft:#D1FAE5; --em-text:#047857;
+  --am:#D97706; --am-soft:#FEF3C7; --am-text:#92400E;
+  --red:#DC2626; --red-soft:#FEE2E2; --red-text:#991B1B;
+  --hero:#ECFDF5; --shadow:0 1px 2px rgba(15,23,42,.06),0 4px 14px rgba(15,23,42,.05);
+  --font:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B1210; --surface:#111B18; --surface2:#17231F; --ink:#E8F1ED; --muted:#93A8A0; --line:#243630;
+    --em:#10B981; --em-ink:#04130D; --em-soft:#0F3328; --em-text:#6EE7B7;
+    --am:#F59E0B; --am-soft:#3A2A0A; --am-text:#FCD34D;
+    --red:#F87171; --red-soft:#3B1717; --red-text:#FCA5A5;
+    --hero:#0E1F19; --shadow:0 1px 2px rgba(0,0,0,.4); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B1210; --surface:#111B18; --surface2:#17231F; --ink:#E8F1ED; --muted:#93A8A0; --line:#243630;
+  --em:#10B981; --em-ink:#04130D; --em-soft:#0F3328; --em-text:#6EE7B7;
+  --am:#F59E0B; --am-soft:#3A2A0A; --am-text:#FCD34D;
+  --red:#F87171; --red-soft:#3B1717; --red-text:#FCA5A5;
+  --hero:#0E1F19; --shadow:0 1px 2px rgba(0,0,0,.4); color-scheme:dark;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.55;
+  padding-block:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--surface)}
+.wrap{max-width:1120px;margin-inline:auto}
+h1,h2,h3{text-wrap:balance;letter-spacing:-.01em}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.panel{background:var(--surface2);border-radius:12px}
+.t-muted{color:var(--muted)} .t-em{color:var(--em-text)} .t-am{color:var(--am-text)} .t-red{color:var(--red-text)}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--em-text)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;cursor:pointer;border:1px solid transparent;transition:filter .15s,background .15s;font-family:inherit}
+.btn:focus-visible,.tab:focus-visible,.chip:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--em);outline-offset:2px}
+.btn-primary{background:var(--em);color:var(--em-ink)} .btn-primary:hover{filter:brightness(.93)}
+.btn-amber{background:var(--am);color:#fff} .btn-amber:hover{filter:brightness(.93)}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--ink)} .btn-ghost:hover{background:var(--surface2)}
+.btn-danger{background:var(--red-soft);color:var(--red-text)}
+.btn-sm{padding:6px 11px;font-size:13px;border-radius:8px}
+.btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
+.input{width:100%;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:14px}
+.label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.b-em{background:var(--em-soft);color:var(--em-text)} .b-am{background:var(--am-soft);color:var(--am-text)}
+.b-red{background:var(--red-soft);color:var(--red-text)} .b-gray{background:var(--surface2);color:var(--muted)}
+.tab{padding:8px 14px;border-radius:9px;font-weight:600;font-size:14px;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;gap:7px;border:0;background:transparent;font-family:inherit;white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--em);color:var(--em-ink)}
+.tab-soft[aria-selected="true"]{background:var(--em-soft);color:var(--em-text)}
+.chip{width:100%;text-align:left;cursor:pointer;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:12px;font-family:inherit;display:flex;gap:10px;align-items:center}
+.chip[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 3px var(--surface2)}
+.chip .num{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:17px;flex:none}
+.num.ok{background:var(--em-soft);color:var(--em-text)} .num.no{background:var(--surface2);color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th{text-align:left;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.num-t{font-variant-numeric:tabular-nums}
+.check{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:var(--surface)}
+.check input{margin-top:3px;width:17px;height:17px;accent-color:var(--em);flex:none}
+.check:has(input:checked){background:var(--em-soft);border-color:var(--em)}
+.hero{background:var(--hero);border-bottom:1px solid var(--line);margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px))}
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--surface);border-bottom:1px solid var(--line);margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px))}
+.scroll-x{overflow-x:auto}
+.modal-back{position:fixed;inset:0;background:rgba(2,8,6,.6);z-index:100;display:grid;place-items:center;padding:16px}
+.modal{background:var(--surface);color:var(--ink);border-radius:16px;max-width:520px;width:100%;max-height:90vh;overflow:auto;padding:22px;border:1px solid var(--line)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;z-index:120;max-width:90vw}
+.qrbox{background:#fff;padding:12px;border-radius:12px;display:inline-block;border:1px solid var(--line)}
+.ticket{border:2px dashed var(--line);border-radius:14px;padding:16px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.bar{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--em)}
+section{scroll-margin-top:80px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+<div class="topbar">
+  <div class="wrap flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3">
+    <a href="#masyarakat" class="flex items-center gap-2" style="text-decoration:none;color:inherit" aria-label="SIRKULA beranda">
+      <span style="width:34px;height:34px;border-radius:10px;background:var(--em);color:var(--em-ink);display:grid;place-items:center"><i data-lucide="recycle" style="width:20px;height:20px"></i></span>
+      <span style="font-weight:800;font-size:19px;letter-spacing:.02em">SIRKULA</span>
+      <span class="badge b-gray hidden sm:inline-flex">Prototipe simulasi</span>
+    </a>
+    <div role="tablist" aria-label="Pilih peran simulasi" class="flex gap-1 p-1 panel scroll-x" style="max-width:100%">
+      <button class="tab" role="tab" data-role="masyarakat" id="tab-masyarakat"><i data-lucide="users" style="width:16px;height:16px"></i>Masyarakat</button>
+      <button class="tab" role="tab" data-role="petugas" id="tab-petugas"><i data-lucide="clipboard-check" style="width:16px;height:16px"></i>Petugas<span class="badge b-am" id="badge-petugas" style="padding:0 7px">0</span></button>
+      <button class="tab" role="tab" data-role="mitra" id="tab-mitra"><i data-lucide="factory" style="width:16px;height:16px"></i>Mitra Produksi<span class="badge b-am" id="badge-mitra" style="padding:0 7px">0</span></button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap" style="padding-bottom:64px">
+
+<!-- ================= MODE 1: MASYARAKAT ================= -->
+<div id="view-masyarakat">
+  <header class="hero">
+    <div class="wrap grid lg:grid-cols-2 gap-8 items-center" style="padding-block:44px 40px">
+      <div class="min-w-0">
+        <div class="eyebrow">Bandung Raya · Kota Bandung · Kab. Bandung · KBB · Cimahi</div>
+        <h1 style="font-size:clamp(28px,4.6vw,44px);line-height:1.12;font-weight:800;margin-top:10px">Plastik PP dan HDPE yang sudah kamu pilah, kami olah jadi keychain dan coaster.</h1>
+        <p class="t-muted" style="margin-top:14px;max-width:54ch">Setor tutup botol, botol sampo, jeriken, dan wadah makanan kaku yang bersih dan kering. Setiap kilo yang lolos inspeksi dibayar tunai plus poin, dan setiap produk bisa dilacak sampai batch bahan bakunya.</p>
+        <div class="flex flex-wrap gap-3" style="margin-top:22px">
+          <a href="#setor" class="btn btn-primary"><i data-lucide="package-plus" style="width:17px;height:17px"></i>Setor plastik</a>
+          <a href="#kode" class="btn btn-ghost"><i data-lucide="scan-search" style="width:17px;height:17px"></i>Cek kode plastik</a>
+        </div>
+      </div>
+      <div class="min-w-0">
+        <div class="grid grid-cols-2 gap-3" id="impact"></div>
+        <p class="t-muted" style="font-size:12px;margin-top:10px">Angka dihitung langsung dari data simulasi di halaman ini dan bertambah saat petugas dan mitra memproses setoran.</p>
+      </div>
+    </div>
+  </header>
+
+  <section id="kode" style="padding-top:44px">
+    <div class="eyebrow">Panduan pemilahan</div>
+    <h2 style="font-size:26px;font-weight:800;margin-top:4px">Cek kode plastik sebelum disetor</h2>
+    <p class="t-muted" style="margin-top:6px;max-width:62ch">Lihat angka di dalam segitiga panah pada dasar kemasan. Pada tahap awal SIRKULA hanya menerima kode 2 dan kode 5.</p>
+    <div class="grid lg:grid-cols-5 gap-5" style="margin-top:20px">
+      <div class="lg:col-span-2 grid grid-cols-2 gap-2 content-start" id="resin-list" role="group" aria-label="Kode resin plastik"></div>
+      <div class="lg:col-span-3 card min-w-0" style="padding:22px" id="resin-detail" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="setor" style="padding-top:52px">
+    <div class="eyebrow">Setor plastik</div>
+    <h2 style="font-size:26px;font-weight:800;margin-top:4px">Buat tiket setoran dan bawa ke titik drop-off</h2>
+    <div class="grid lg:grid-cols-5 gap-5" style="margin-top:20px">
+      <form id="deposit-form" class="card lg:col-span-3 min-w-0 grid gap-4" style="padding:22px">
+        <div>
+          <label class="label" for="f-point">Titik drop-off</label>
+          <select id="f-point" class="input"></select>
+        </div>
+        <div>
+          <span class="label">Jenis plastik (satu tiket untuk satu jenis, tidak dicampur)</span>
+          <div class="grid grid-cols-2 gap-3" id="f-type-wrap">
+            <label class="check"><input type="radio" name="f-type" value="HDPE" checked><span><b>HDPE · Kode 2</b><br><span class="t-muted" style="font-size:12.5px">Botol sampo, deterjen, jeriken</span></span></label>
+            <label class="check"><input type="radio" name="f-type" value="PP"><span><b>PP · Kode 5</b><br><span class="t-muted" style="font-size:12.5px">Tutup botol, wadah makanan kaku</span></span></label>
+          </div>
+        </div>
+        <div>
+          <label class="label" for="f-kg">Estimasi berat (kg)</label>
+          <input id="f-kg" class="input num-t" type="number" min="0.5" max="50" step="0.5" value="5" inputmode="decimal">
+        </div>
+        <div class="panel" style="padding:14px" id="estimate" aria-live="polite"></div>
+        <button class="btn btn-primary" type="submit"><i data-lucide="qr-code" style="width:17px;height:17px"></i>Buat tiket QR setoran</button>
+      </form>
+      <div class="lg:col-span-2 min-w-0 grid gap-5 content-start">
+        <div class="card" style="padding:20px" id="wallet"></div>
+        <div class="card" style="padding:20px">
+          <h3 style="font-weight:700">Syarat kebersihan</h3>
+          <ul class="t-muted" style="margin-top:8px;padding-left:18px;list-style:disc;font-size:13.5px;display:grid;gap:4px">
+            <li>Bersih dari sisa isi, label dan lem dilepas bila bisa.</li>
+            <li>Kering sebelum dibawa, tanpa genangan air.</li>
+            <li>PP dan HDPE dikarungkan terpisah.</li>
+            <li>Bebas residu oli, pestisida, atau bahan kimia berbahaya.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="padding:20px;margin-top:20px">
+      <h3 style="font-weight:700">Tiket setoran saya</h3>
+      <div class="scroll-x" style="margin-top:8px" id="my-tickets"></div>
+    </div>
+  </section>
+
+  <section id="katalog" style="padding-top:52px">
+    <div class="eyebrow">Produk</div>
+    <h2 style="font-size:26px;font-weight:800;margin-top:4px">Katalog dan pesanan khusus</h2>
+    <div class="flex gap-1 p-1 panel" style="margin-top:16px;width:fit-content;max-width:100%;overflow-x:auto" role="tablist" aria-label="Jenis pembelian">
+      <button class="tab tab-soft" role="tab" aria-selected="true" data-cat="b2c">Produk untuk umum</button>
+      <button class="tab tab-soft" role="tab" aria-selected="false" data-cat="b2b">Pesanan khusus B2B</button>
+    </div>
+    <div id="cat-b2c" style="margin-top:18px">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4" id="products"></div>
+    </div>
+    <div id="cat-b2b" hidden style="margin-top:18px">
+      <div class="grid lg:grid-cols-5 gap-5">
+        <form id="b2b-form" class="card lg:col-span-3 min-w-0 grid gap-4" style="padding:22px">
+          <p class="t-muted" style="font-size:13.5px">Untuk kafe, kampus, perusahaan, dan acara. Minimal 50 pcs per pesanan.</p>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div><label class="label" for="b-name">Nama instansi</label><input id="b-name" class="input" required placeholder="Contoh: Kopi Tepi Dago"></div>
+            <div><label class="label" for="b-contact">Nama kontak</label><input id="b-contact" class="input" required placeholder="Nama penanggung jawab"></div>
+          </div>
+          <div class="grid sm:grid-cols-3 gap-4">
+            <div><label class="label" for="b-prod">Jenis produk</label>
+              <select id="b-prod" class="input"><option>Keychain</option><option>Coaster</option></select></div>
+            <div><label class="label" for="b-mat">Material</label>
+              <select id="b-mat" class="input"><option value="HDPE">HDPE (Kode 2)</option><option value="PP">PP (Kode 5)</option></select></div>
+            <div><label class="label" for="b-qty">Jumlah (pcs)</label><input id="b-qty" class="input num-t" type="number" min="50" step="10" value="100"></div>
+          </div>
+          <label class="check"><input type="checkbox" id="b-logo"><span><b>Perlu logo custom</b><br><span class="t-muted" style="font-size:12.5px">Cetak atau emboss logo. Tambahan Rp 2.500 per pcs.</span></span></label>
+          <div id="b-logo-wrap" hidden><label class="label" for="b-logo-note">Keterangan logo (nama file atau tautan desain)</label><input id="b-logo-note" class="input" placeholder="logo-kafe.png"></div>
+          <div class="panel" style="padding:14px" id="b2b-est" aria-live="polite"></div>
+          <button class="btn btn-primary" type="submit"><i data-lucide="send" style="width:17px;height:17px"></i>Kirim permintaan penawaran</button>
+        </form>
+        <div class="card lg:col-span-2 min-w-0" style="padding:20px;align-self:start">
+          <h3 style="font-weight:700">Permintaan terkirim</h3>
+          <div id="b2b-list" style="margin-top:8px"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= MODE 2: PETUGAS ================= -->
+<div id="view-petugas" hidden>
+  <div style="padding-top:32px">
+    <div class="eyebrow">Dashboard petugas drop-off dan admin</div>
+    <h2 style="font-size:28px;font-weight:800;margin-top:4px">Inspeksi, timbang, dan kelola lot bahan baku</h2>
+  </div>
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-3" style="margin-top:18px" id="admin-stats"></div>
+
+  <section style="margin-top:24px">
+    <div class="grid lg:grid-cols-5 gap-5">
+      <div class="card lg:col-span-2 min-w-0" style="padding:20px;align-self:start">
+        <h3 style="font-weight:700">Antrean tiket setoran</h3>
+        <div id="queue" style="margin-top:8px"></div>
+        <details style="margin-top:14px">
+          <summary class="btn btn-ghost btn-sm" style="list-style:none;display:inline-flex"><i data-lucide="plus" style="width:15px;height:15px"></i>Input manual (tanpa tiket)</summary>
+          <form id="manual-form" class="grid gap-3" style="margin-top:12px">
+            <div><label class="label" for="m-name">Nama pemasok</label><input id="m-name" class="input" required placeholder="Nama pemasok"></div>
+            <div class="grid grid-cols-2 gap-3">
+              <div><label class="label" for="m-type">Jenis</label><select id="m-type" class="input"><option value="HDPE">HDPE · 2</option><option value="PP">PP · 5</option></select></div>
+              <div><label class="label" for="m-kg">Estimasi kg</label><input id="m-kg" class="input num-t" type="number" min="0.5" step="0.5" value="3"></div>
+            </div>
+            <div><label class="label" for="m-point">Titik</label><select id="m-point" class="input"></select></div>
+            <button class="btn btn-primary btn-sm" type="submit">Buat tiket dan buka inspeksi</button>
+          </form>
+        </details>
+      </div>
+      <div class="card lg:col-span-3 min-w-0" style="padding:22px" id="inspection" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section style="margin-top:28px">
+    <h3 style="font-size:20px;font-weight:800">Manajemen lot bahan baku</h3>
+    <p class="t-muted" style="max-width:70ch;margin-top:4px;font-size:13.5px">Satu lot berisi satu jenis resin, maksimal 25 kg per karung. Berat masuk hanya dihitung sekali: dari inspeksi ke lot, lalu ke pengiriman dan batch produksi.</p>
+    <div class="card" style="padding:16px;margin-top:14px" id="recon"></div>
+    <div class="grid lg:grid-cols-2 gap-5" style="margin-top:16px">
+      <div class="card min-w-0" style="padding:18px"><h3 style="font-weight:700"><span class="badge b-am">Kode 5</span> Karung PP</h3><div class="scroll-x" id="lots-PP" style="margin-top:8px"></div></div>
+      <div class="card min-w-0" style="padding:18px"><h3 style="font-weight:700"><span class="badge b-em">Kode 2</span> Karung HDPE</h3><div class="scroll-x" id="lots-HDPE" style="margin-top:8px"></div></div>
+    </div>
+  </section>
+
+  <section style="margin-top:28px">
+    <h3 style="font-size:20px;font-weight:800">Pemeriksaan penerimaan akhir produk</h3>
+    <div class="card" style="padding:18px;margin-top:12px"><div class="scroll-x" id="final-qc"></div></div>
+  </section>
+</div>
+
+<!-- ================= MODE 3: MITRA ================= -->
+<div id="view-mitra" hidden>
+  <div style="padding-top:32px">
+    <div class="eyebrow">Portal mitra produksi · CV Mitra Cetak Hijau (contoh)</div>
+    <h2 style="font-size:28px;font-weight:800;margin-top:4px">Terima lot, laporkan produksi per batch</h2>
+  </div>
+  <section style="margin-top:20px">
+    <div class="card" style="padding:18px">
+      <h3 style="font-weight:700">Log penerimaan lot dari SIRKULA</h3>
+      <p class="t-muted" style="font-size:13.5px;margin-top:2px">Lot PP dan HDPE diproses terpisah. Satu batch hanya memakai satu lot.</p>
+      <div class="scroll-x" id="mitra-lots" style="margin-top:8px"></div>
+    </div>
+  </section>
+  <section style="margin-top:20px">
+    <form id="batch-form" class="card grid gap-4" style="padding:22px">
+      <h3 style="font-size:18px;font-weight:800">Laporan produksi batch</h3>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div><label class="label" for="p-lot">Lot yang diproses</label><select id="p-lot" class="input"></select><div class="t-muted" style="font-size:12px;margin-top:4px" id="p-lot-info"></div></div>
+        <div><label class="label" for="p-prod">Produk</label><select id="p-prod" class="input"><option>Keychain</option><option>Coaster</option></select></div>
+        <div><label class="label" for="p-kg">Bahan diproses (kg)</label><input id="p-kg" class="input num-t" type="number" min="0.5" step="0.5" value="5"></div>
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="label" for="p-good">Produk jadi (pcs)</label><input id="p-good" class="input num-t" type="number" min="0" step="1" value="0"></div>
+          <div><label class="label" for="p-def">Produk cacat (pcs)</label><input id="p-def" class="input num-t" type="number" min="0" step="1" value="0"></div>
+        </div>
+      </div>
+      <div class="panel" style="padding:12px;font-size:13.5px" id="p-yield" aria-live="polite"></div>
+      <div>
+        <span class="label">QC awal mitra (semua wajib sebelum dikirim kembali)</span>
+        <div class="grid sm:grid-cols-2 gap-2" id="p-qc"></div>
+      </div>
+      <label class="check"><input type="checkbox" id="p-waste"><span><b>Penanganan sisa limbah pencucian</b><br><span class="t-muted" style="font-size:12.5px">Saya konfirmasi air cucian diendapkan dan disaring sebelum dibuang, dan residu padat serta serpihan plastik dikumpulkan, tidak dibuang ke saluran air.</span></span></label>
+      <button class="btn btn-primary" type="submit" style="justify-self:start"><i data-lucide="send-horizontal" style="width:17px;height:17px"></i>Kirim batch ke SIRKULA untuk QC akhir</button>
+    </form>
+  </section>
+  <section style="margin-top:20px">
+    <div class="card" style="padding:18px"><h3 style="font-weight:700">Riwayat batch</h3><div class="scroll-x" id="mitra-batches" style="margin-top:8px"></div></div>
+  </section>
+</div>
+
+<footer class="t-muted" style="font-size:12px;margin-top:48px;border-top:1px solid var(--line);padding-top:16px">
+  SIRKULA adalah prototipe. Semua data, tarif, titik drop-off, dan nama mitra adalah contoh. QR pada tiket menyimulasikan alur pindai dan belum terhubung ke sistem nyata.
+</footer>
+</main>
+
+<div id="modal-root"></div>
+<div id="toast-root"></div>
+
+<script>
+(function(){
+'use strict';
+/* ---------- Data tetap ---------- */
+const RATE = { HDPE:{cash:3000, pts:3, label:'HDPE · Kode 2', code:2}, PP:{cash:2500, pts:2, label:'PP · Kode 5', code:5} };
+const LOT_CAP = 25;
+const POINTS = ['Kota Bandung · Titik Buah Batu','Kab. Bandung · Titik Soreang','Kab. Bandung Barat · Titik Lembang','Kota Cimahi · Titik Cimahi Tengah'];
+const GRAM = { Keychain:15, Coaster:60 };
+const RESIN = {
+ 1:{n:'PET',ok:false,ex:'Botol air mineral dan minuman',why:'Belum ada jalur pencucian untuk label dan lem pada tahap awal, dan PET meleleh pada suhu yang berbeda dari PP dan HDPE sehingga mudah mengotori cetakan kalau tercampur.'},
+ 2:{n:'HDPE',ok:true,ex:'Botol sampo, sabun, deterjen, pelembut pakaian, jeriken tanpa residu kimia',need:['Bilas sampai tidak ada sisa isi','Lepas tutup dan pisahkan sebagai PP bila berbeda bahan','Keringkan sebelum disetor','Jangan setor jeriken bekas oli, pestisida, atau cat']},
+ 3:{n:'PVC',ok:false,ex:'Pipa, selang, kemasan blister tertentu',why:'PVC melepaskan gas berbahaya saat dipanaskan dan merusak peralatan. Fasilitas mitra tidak menerimanya untuk alasan keselamatan.'},
+ 4:{n:'LDPE',ok:false,ex:'Kantong kresek, plastik pembungkus lentur',why:'Bentuk film tipis mudah kotor, sulit dicuci, dan perilaku lelehnya tidak cocok untuk cetak keychain dan coaster yang kaku.'},
+ 5:{n:'PP',ok:true,ex:'Tutup botol, wadah makanan kaku, gelas dan sedotan tebal, kotak bekal',need:['Bersihkan sisa makanan dan minyak','Lepas label bila mudah dilepas','Keringkan sebelum disetor','Pisahkan dari HDPE dalam karung berbeda']},
+ 6:{n:'PS',ok:false,ex:'Styrofoam, wadah makanan putih, sendok garpu rapuh',why:'PS rapuh dan sulit dicetak ulang di fasilitas mitra, serta berpotensi melepaskan uap bila dipanaskan tanpa ventilasi khusus.'},
+ 7:{n:'Other',ok:false,ex:'Campuran resin, polikarbonat, plastik multilapis',why:'Jenis resin tidak pasti sehingga tidak bisa dilacak per batch. Bahan campuran juga menurunkan kekuatan produk.'}
+};
+const PRODUCTS = [
+ {id:'kc-hdpe',name:'Keychain Serat',product:'Keychain',mat:'HDPE',price:15000,palette:['#10B981','#F59E0B','#E2E8F0'],spec:'Tebal 4 mm, tepi diamplas dan dibulatkan, uji tekuk 20 kali, lubang ring 5 mm.'},
+ {id:'kc-pp',name:'Keychain Polos',product:'Keychain',mat:'PP',price:12000,palette:['#0EA5E9','#E2E8F0','#F8FAFC'],spec:'Tebal 4 mm, permukaan matte, tidak tajam, tahan air dan panas hingga 90 °C.'},
+ {id:'cs-hdpe',name:'Coaster Marmer',product:'Coaster',mat:'HDPE',price:28000,palette:['#F8FAFC','#64748B','#10B981'],spec:'Diameter 10 cm, tebal 6 mm, bagian bawah anti-selip, tepi rata.'},
+ {id:'cs-pp',name:'Coaster Bulat',product:'Coaster',mat:'PP',price:25000,palette:['#F59E0B','#FDE68A','#92400E'],spec:'Diameter 10 cm, tebal 6 mm, tahan gelas panas dan dingin, tepi rata.'}
+];
+const QC_INTAKE = ['Kode 2 atau 5 teridentifikasi','Bersih dan kering','PP dan HDPE terpisah','Bebas residu kimia atau oli'];
+const QC_MITRA = ['Tepi halus, tidak tajam','Warna merata tanpa gosong','Tidak berbau menyengat','Lolos uji tekuk dan tekan','Tidak ada sisa pencucian menempel'];
+
+/* ---------- State ---------- */
+const S = {
+  role:'masyarakat', me:'Rina A.',
+  wallets:{'Rina A.':{cash:37500,pts:37}},
+  deposits:[], lots:[], batches:[], orders:[], sold:{}, seqDep:1043, seqLot:10, seqBatch:2, seqOrd:1,
+  insp:null, resin:2, cat:'b2c'
+};
+function seed(){
+  S.deposits.push(
+    {id:'SRK-1031',user:'Rina A.',point:POINTS[0],type:'HDPE',est:12.5,net:12.5,rej:0,status:'Diterima',date:'2026-11-22'},
+    {id:'SRK-1043',user:'Budi S.',point:POINTS[3],type:'HDPE',est:8,status:'Menunggu',date:'2026-11-26'},
+    {id:'SRK-1044',user:'Maya P.',point:POINTS[1],type:'PP',est:6,status:'Menunggu',date:'2026-11-26'}
+  );
+  S.lots.push(
+    {id:'LOT-PP-006',type:'PP',kg:25,used:25,status:'Selesai',date:'2026-11-08',sources:[{dep:'SRK-1021',point:POINTS[1],kg:14},{dep:'SRK-1024',point:POINTS[3],kg:11}]},
+    {id:'LOT-HDPE-007',type:'HDPE',kg:25,used:25,status:'Selesai',date:'2026-11-09',sources:[{dep:'SRK-1018',point:POINTS[0],kg:15},{dep:'SRK-1026',point:POINTS[2],kg:10}]},
+    {id:'LOT-PP-008',type:'PP',kg:25,used:0,status:'Siap Kirim',date:'2026-11-20',sources:[{dep:'SRK-1029',point:POINTS[0],kg:9},{dep:'SRK-1030',point:POINTS[1],kg:16}]},
+    {id:'LOT-HDPE-009',type:'HDPE',kg:12.5,used:0,status:'Sisa Terpilah',date:'2026-11-22',sources:[{dep:'SRK-1031',point:POINTS[0],kg:12.5}]}
+  );
+  S.batches.push(
+    {id:'BTH-2611-001',lotId:'LOT-HDPE-007',type:'HDPE',product:'Keychain',kgIn:25,good:1210,def:48,status:'Lolos',date:'2026-11-14'},
+    {id:'BTH-2611-002',lotId:'LOT-PP-006',type:'PP',product:'Coaster',kgIn:25,good:318,def:12,status:'Lolos',date:'2026-11-15'}
+  );
+}
+seed();
+
+/* ---------- Util ---------- */
+const $ = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>Array.from(r.querySelectorAll(s));
+const esc = s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rp = n=>'Rp '+Math.round(n).toLocaleString('id-ID');
+const kgf = n=>(Math.round(n*100)/100).toLocaleString('id-ID',{maximumFractionDigits:2})+' kg';
+const r2 = n=>Math.round(n*100)/100;
+const today = ()=>'2026-11-26';
+const pts = (type,kg)=>Math.floor(kg*RATE[type].pts);
+const typeBadge = t=>`<span class="badge ${t==='HDPE'?'b-em':'b-am'}">${t} · ${RATE[t].code}</span>`;
+function statusBadge(s){
+  const m={'Menunggu':'b-am','Diterima':'b-em','Ditolak':'b-red','Sisa Terpilah':'b-gray','Siap Kirim':'b-am','Dikirim':'b-am','Diterima Mitra':'b-em','Selesai':'b-gray','Menunggu QC Akhir':'b-am','Lolos':'b-em','Ditolak (rework)':'b-red'};
+  return `<span class="badge ${m[s]||'b-gray'}">${esc(s)}</span>`;
+}
+function icons(){ try{ window.lucide && lucide.createIcons(); }catch(e){} }
+function toast(msg){
+  const r=$('#toast-root'); r.innerHTML=`<div class="toast" role="status">${esc(msg)}</div>`;
+  clearTimeout(toast.t); toast.t=setTimeout(()=>{r.innerHTML=''},2800);
+}
+function openModal(html){
+  $('#modal-root').innerHTML=`<div class="modal-back" data-close="1"><div class="modal" role="dialog" aria-modal="true">${html}</div></div>`;
+  icons();
+}
+function closeModal(){ $('#modal-root').innerHTML=''; }
+const empty = (txt)=>`<p class="t-muted" style="padding:14px 4px;font-size:13.5px">${txt}</p>`;
+const sumLots = (f)=>r2(S.lots.filter(f).reduce((a,l)=>a+l.kg,0));
+const stockOf = p=>{
+  const made=S.batches.filter(b=>b.status==='Lolos'&&b.product===p.product&&b.type===p.mat).reduce((a,b)=>a+b.good,0);
+  return made-(S.sold[p.id]||0);
+};
+
+/* ---------- Lot logic (anti hitung ganda) ---------- */
+function allocate(type,kg,dep,point){
+  let rest=r2(kg);
+  while(rest>0){
+    let lot=S.lots.find(l=>l.type===type&&l.status==='Sisa Terpilah'&&l.kg<LOT_CAP);
+    if(!lot){
+      lot={id:`LOT-${type}-${String(S.seqLot++).padStart(3,'0')}`,type,kg:0,used:0,status:'Sisa Terpilah',date:today(),sources:[]};
+      S.lots.push(lot);
+    }
+    const add=r2(Math.min(rest,LOT_CAP-lot.kg));
+    lot.kg=r2(lot.kg+add); lot.sources.push({dep,point,kg:add}); rest=r2(rest-add);
+  }
+}
+function approveDeposit(d,net,rej){
+  d.status='Diterima'; d.net=net; d.rej=rej;
+  const w=S.wallets[d.user]||(S.wallets[d.user]={cash:0,pts:0});
+  w.cash+=Math.round(net*RATE[d.type].cash); w.pts+=pts(d.type,net);
+  allocate(d.type,net,d.id,d.point);
+}
+
+/* ---------- Render: Masyarakat ---------- */
+function renderImpact(){
+  const kg=r2(S.deposits.filter(d=>d.status==='Diterima').reduce((a,d)=>a+d.net,0)+ (87.5-12.5)+ 0);
+  const kgAll=sumLots(()=>true);
+  const prod=S.batches.filter(b=>b.status==='Lolos').reduce((a,b)=>a+b.good,0);
+  const suppliers=new Set(S.deposits.map(d=>d.user)).size+ 6;
+  const items=[
+    ['package-check',kgAll.toLocaleString('id-ID',{maximumFractionDigits:1}),'Kg PP dan HDPE masuk lot'],
+    ['key-round',prod.toLocaleString('id-ID'),'Produk lolos QC akhir'],
+    ['users',suppliers,'Pemasok aktif'],
+    ['factory',1,'Mitra produksi aktif']
+  ];
+  $('#impact').innerHTML=items.map(i=>`<div class="card" style="padding:16px"><i data-lucide="${i[0]}" style="width:20px;height:20px;color:var(--em)"></i><div class="num-t" style="font-size:28px;font-weight:800;margin-top:6px;line-height:1.1">${i[1]}</div><div class="t-muted" style="font-size:12.5px;margin-top:2px">${i[2]}</div></div>`).join('');
+}
+function renderResin(){
+  $('#resin-list').innerHTML=Object.keys(RESIN).map(k=>{
+    const r=RESIN[k]; return `<button class="chip" data-resin="${k}" aria-pressed="${S.resin==k}"><span class="num ${r.ok?'ok':'no'}">${k}</span><span style="min-width:0"><b>${r.n}</b><br><span class="t-muted" style="font-size:12px">${r.ok?'Diterima':'Belum diterima'}</span></span></button>`;
+  }).join('');
+  const r=RESIN[S.resin];
+  if(r.ok){
+    $('#resin-detail').innerHTML=`<div class="flex flex-wrap items-center gap-3"><span class="badge b-em" style="font-size:13px;padding:4px 12px"><i data-lucide="check-circle-2" style="width:15px;height:15px"></i>DITERIMA</span><h3 style="font-size:22px;font-weight:800">Kode ${S.resin} · ${r.n}</h3></div>
+    <p class="t-muted" style="margin-top:12px"><b style="color:var(--ink)">Contoh barang:</b> ${r.ex}.</p>
+    <h4 style="font-weight:700;margin-top:16px">Syarat sebelum disetor</h4>
+    <ul style="margin-top:8px;display:grid;gap:8px">${r.need.map(n=>`<li class="flex gap-2"><i data-lucide="check" style="width:17px;height:17px;color:var(--em);flex:none;margin-top:3px"></i><span>${n}</span></li>`).join('')}</ul>
+    <div class="panel flex flex-wrap items-center justify-between gap-3" style="padding:14px;margin-top:18px"><span style="font-size:13.5px"><b>${rp(RATE[r.n].cash)}/kg</b> + <span class="t-am"><b>${RATE[r.n].pts} poin/kg</b></span> bila lolos inspeksi</span><a href="#setor" class="btn btn-primary btn-sm" data-prefill="${r.n}">Setor ${r.n}</a></div>`;
+  } else {
+    const soft = (S.resin==1||S.resin==4);
+    $('#resin-detail').innerHTML=`<div class="flex flex-wrap items-center gap-3"><span class="badge ${soft?'b-am':'b-red'}" style="font-size:13px;padding:4px 12px"><i data-lucide="${soft?'alert-triangle':'x-circle'}" style="width:15px;height:15px"></i>BELUM DITERIMA</span><h3 style="font-size:22px;font-weight:800">Kode ${S.resin} · ${r.n}</h3></div>
+    <p class="t-muted" style="margin-top:12px"><b style="color:var(--ink)">Contoh barang:</b> ${r.ex}.</p>
+    <h4 style="font-weight:700;margin-top:16px">Alasan teknis</h4>
+    <p style="margin-top:6px">${r.why}</p>
+    <div class="panel" style="padding:14px;margin-top:18px;font-size:13.5px">Kebijakan tahap awal. Daftar resin yang diterima bisa bertambah setelah mitra dan SIRKULA punya jalur proses yang aman. Untuk sekarang, simpan terpisah dan jangan dicampur dengan PP atau HDPE.</div>`;
+  }
+  icons();
+}
+function renderEstimate(){
+  const type=($('input[name="f-type"]:checked')||{}).value||'HDPE';
+  const kg=parseFloat($('#f-kg').value)||0;
+  $('#estimate').innerHTML=`<div class="flex flex-wrap justify-between gap-3"><div><div class="t-muted" style="font-size:12px;font-weight:600">Estimasi tunai</div><div class="num-t" style="font-size:22px;font-weight:800">${rp(kg*RATE[type].cash)}</div></div><div><div class="t-muted" style="font-size:12px;font-weight:600">Poin reward</div><div class="num-t t-am" style="font-size:22px;font-weight:800">${pts(type,kg)} poin</div></div></div><p class="t-muted" style="font-size:12px;margin-top:8px">Tarif ${RATE[type].label}: ${rp(RATE[type].cash)}/kg dan ${RATE[type].pts} poin/kg. Dibayar hanya untuk berat bersih yang lolos inspeksi.</p>`;
+}
+function renderWallet(){
+  const w=S.wallets[S.me]||{cash:0,pts:0};
+  $('#wallet').innerHTML=`<div class="flex items-center gap-2"><i data-lucide="wallet" style="width:18px;height:18px;color:var(--em)"></i><h3 style="font-weight:700">Dompet ${esc(S.me)}</h3></div>
+  <div class="grid grid-cols-2 gap-3" style="margin-top:12px"><div class="panel" style="padding:12px"><div class="t-muted" style="font-size:12px;font-weight:600">Saldo tunai</div><div class="num-t" style="font-size:20px;font-weight:800">${rp(w.cash)}</div></div><div class="panel" style="padding:12px"><div class="t-muted" style="font-size:12px;font-weight:600">Poin</div><div class="num-t t-am" style="font-size:20px;font-weight:800">${w.pts}</div></div></div>`;
+}
+function renderMyTickets(){
+  const mine=S.deposits.filter(d=>d.user===S.me).slice().reverse();
+  $('#my-tickets').innerHTML=mine.length?`<table><thead><tr><th>ID</th><th>Jenis</th><th>Titik</th><th>Estimasi</th><th>Diterima</th><th>Status</th><th></th></tr></thead><tbody>${mine.map(d=>`<tr><td class="mono">${d.id}</td><td>${typeBadge(d.type)}</td><td>${esc(d.point)}</td><td class="num-t">${kgf(d.est)}</td><td class="num-t">${d.net!=null?kgf(d.net):'-'}</td><td>${statusBadge(d.status)}</td><td>${d.status==='Menunggu'?`<button class="btn btn-ghost btn-sm" data-qr="${d.id}">Lihat QR</button>`:''}</td></tr>`).join('')}</tbody></table>`:empty('Belum ada tiket.');
+}
+function artSvg(p){
+  const [a,b,c]=p.palette; let seed=p.id.length*7; const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+  let dots=''; for(let i=0;i<26;i++){dots+=`<circle cx="${20+rnd()*160}" cy="${20+rnd()*100}" r="${1.5+rnd()*3.5}" fill="${[b,c][i%2]}" opacity=".85"/>`;}
+  const shape=p.product==='Keychain'
+    ?`<clipPath id="cp-${p.id}"><rect x="48" y="26" width="104" height="82" rx="22"/></clipPath><g><rect x="48" y="26" width="104" height="82" rx="22" fill="${a}"/><g clip-path="url(#cp-${p.id})">${dots}</g><circle cx="68" cy="46" r="7" fill="var(--surface2)" stroke="rgba(0,0,0,.2)"/><circle cx="68" cy="46" r="13" fill="none" stroke="#94A3B8" stroke-width="3" transform="translate(-28 -14)" opacity="0"/></g><path d="M62 40 C40 18 20 22 22 38" fill="none" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>`
+    :`<clipPath id="cp-${p.id}"><circle cx="100" cy="68" r="52"/></clipPath><circle cx="100" cy="68" r="52" fill="${a}"/><g clip-path="url(#cp-${p.id})">${dots}</g><circle cx="100" cy="68" r="52" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="2"/>`;
+  return `<svg viewBox="0 0 200 136" role="img" aria-label="Ilustrasi ${esc(p.name)}" style="width:100%;height:auto;display:block;background:var(--surface2);border-radius:10px">${shape}</svg>`;
+}
+function renderProducts(){
+  $('#products').innerHTML=PRODUCTS.map(p=>{
+    const st=stockOf(p);
+    return `<article class="card min-w-0 flex flex-col" style="padding:14px;gap:10px">${artSvg(p)}
+    <div class="flex items-start justify-between gap-2"><h3 style="font-weight:700">${p.name}</h3>${typeBadge(p.mat)}</div>
+    <p class="t-muted" style="font-size:12.5px;flex:1">${p.spec}</p>
+    <div class="flex items-center justify-between"><b class="num-t">${rp(p.price)}</b><span class="badge ${st>0?'b-em':'b-gray'}">${st>0?'Stok '+st.toLocaleString('id-ID'):'Pra-pesan'}</span></div>
+    <div class="grid grid-cols-2 gap-2"><button class="btn btn-ghost btn-sm" data-trace="${p.id}"><i data-lucide="route" style="width:15px;height:15px"></i>Lacak batch</button><button class="btn btn-primary btn-sm" data-buy="${p.id}" ${st>0?'':'disabled'}>Beli</button></div></article>`;
+  }).join('');
+}
+function b2bPrice(){
+  const prod=$('#b-prod').value, qty=parseInt($('#b-qty').value)||0, logo=$('#b-logo').checked;
+  const base=prod==='Keychain'?10000:20000; const total=qty*(base+(logo?2500:0));
+  return {qty,total,unit:base+(logo?2500:0)};
+}
+function renderB2B(){
+  const e=b2bPrice();
+  $('#b2b-est').innerHTML=`<div class="flex flex-wrap justify-between gap-3"><span>Harga satuan perkiraan <b class="num-t">${rp(e.unit)}</b></span><span>Total perkiraan <b class="num-t">${rp(e.total)}</b></span></div>${e.qty<50?'<p class="t-red" style="font-size:12.5px;margin-top:6px">Minimal 50 pcs.</p>':''}`;
+  $('#b2b-list').innerHTML=S.orders.length?S.orders.slice().reverse().map(o=>`<div class="panel" style="padding:12px;margin-bottom:8px;font-size:13.5px"><div class="flex justify-between gap-2"><b>${esc(o.name)}</b><span class="mono t-muted">${o.id}</span></div><div class="t-muted">${o.qty} pcs ${o.product} ${o.mat}${o.logo?' · logo custom':''} · ${rp(o.total)}</div>${statusBadge('Menunggu')}</div>`).join(''):empty('Belum ada permintaan.');
+}
+
+/* ---------- Render: Petugas ---------- */
+function renderAdmin(){
+  const pend=S.deposits.filter(d=>d.status==='Menunggu');
+  const sisa=sumLots(l=>l.status==='Sisa Terpilah'), siap=sumLots(l=>l.status==='Siap Kirim');
+  const stat=(i,v,l)=>`<div class="card" style="padding:14px"><i data-lucide="${i}" style="width:18px;height:18px;color:var(--em)"></i><div class="num-t" style="font-size:24px;font-weight:800;line-height:1.2;margin-top:4px">${v}</div><div class="t-muted" style="font-size:12.5px">${l}</div></div>`;
+  $('#admin-stats').innerHTML=stat('inbox',pend.length,'Tiket menunggu inspeksi')+stat('layers',kgf(sisa),'Sisa material terpilah')+stat('truck',kgf(siap),'Siap kirim ke mitra')+stat('shield-check',S.batches.filter(b=>b.status==='Menunggu QC Akhir').length,'Batch menunggu QC akhir');
+  $('#queue').innerHTML=pend.length?pend.map(d=>`<div class="panel flex items-center justify-between gap-3" style="padding:12px;margin-bottom:8px"><div class="min-w-0"><div class="mono" style="font-weight:700">${d.id}</div><div class="t-muted" style="font-size:12.5px">${esc(d.user)} · ${typeBadge(d.type)} · ${kgf(d.est)}</div><div class="t-muted" style="font-size:12px">${esc(d.point)}</div></div><button class="btn btn-primary btn-sm" data-inspect="${d.id}">Proses</button></div>`).join(''):empty('Tidak ada tiket menunggu.');
+  renderInspection();
+  const lotTable=type=>{
+    const ls=S.lots.filter(l=>l.type===type).slice().reverse();
+    if(!ls.length) return empty('Belum ada lot.');
+    return `<table><thead><tr><th>Lot</th><th>Berat</th><th>Status</th><th></th></tr></thead><tbody>${ls.map(l=>`<tr><td><div class="mono" style="font-weight:700">${l.id}</div><div class="bar" style="margin-top:5px;width:90px"><i style="width:${Math.min(100,l.kg/LOT_CAP*100)}%"></i></div></td><td class="num-t">${kgf(l.kg)}<div class="t-muted" style="font-size:11.5px">terpakai ${kgf(l.used)}</div></td><td>${statusBadge(l.status)}</td><td style="white-space:nowrap">${l.status==='Sisa Terpilah'?`<button class="btn btn-ghost btn-sm" data-ready="${l.id}">Tandai siap kirim</button>`:l.status==='Siap Kirim'?`<button class="btn btn-primary btn-sm" data-ship="${l.id}">Kirim ke mitra</button>`:''}</td></tr>`).join('')}</tbody></table>`;
+  };
+  $('#lots-PP').innerHTML=lotTable('PP'); $('#lots-HDPE').innerHTML=lotTable('HDPE');
+  const acc=r2(S.deposits.filter(d=>d.status==='Diterima').reduce((a,d)=>a+d.net,0));
+  const inMitra=sumLots(l=>l.status==='Dikirim'||l.status==='Diterima Mitra'), done=sumLots(l=>l.status==='Selesai');
+  const total=sumLots(()=>true);
+  $('#recon').innerHTML=`<div class="grid grid-cols-2 lg:grid-cols-5 gap-3" style="font-size:13px">${[['Sisa terpilah',sisa],['Siap kirim',siap],['Di mitra',inMitra],['Selesai diproses',done],['Total semua lot',total]].map(x=>`<div><div class="t-muted" style="font-weight:600;font-size:12px">${x[0]}</div><b class="num-t" style="font-size:17px">${kgf(x[1])}</b></div>`).join('')}</div><p style="font-size:12.5px;margin-top:10px" class="t-muted"><i data-lucide="scale" style="width:14px;height:14px;display:inline;vertical-align:-2px"></i> Setiap lot hanya berada di satu status, jadi penjumlahan status sama dengan total lot. Berat diterima dari tiket yang diinspeksi sesi ini: ${kgf(acc)}.</p>`;
+  const q=S.batches.filter(b=>b.status==='Menunggu QC Akhir');
+  $('#final-qc').innerHTML=q.length?`<table><thead><tr><th>Batch</th><th>Lot asal</th><th>Produk</th><th>Bahan</th><th>Jadi</th><th>Cacat</th><th>Yield</th><th></th></tr></thead><tbody>${q.map(b=>`<tr><td class="mono" style="font-weight:700">${b.id}</td><td class="mono">${b.lotId}</td><td>${b.product} ${typeBadge(b.type)}</td><td class="num-t">${kgf(b.kgIn)}</td><td class="num-t">${b.good}</td><td class="num-t">${b.def}</td><td class="num-t">${yieldPct(b)}%</td><td style="white-space:nowrap"><button class="btn btn-primary btn-sm" data-qcok="${b.id}">Terima, rilis ke katalog</button> <button class="btn btn-danger btn-sm" data-qcno="${b.id}">Tolak</button></td></tr>`).join('')}</tbody></table>`:empty('Belum ada batch yang menunggu. Batch masuk setelah mitra mengirim laporan produksi.');
+}
+const yieldPct=b=>Math.round(((b.good+b.def)*GRAM[b.product]/1000)/b.kgIn*100);
+function renderInspection(){
+  const el=$('#inspection'); const i=S.insp;
+  const d=i&&S.deposits.find(x=>x.id===i.id&&x.status==='Menunggu');
+  if(!d){ S.insp=null; el.innerHTML=`<div class="t-muted" style="display:grid;place-items:center;text-align:center;min-height:240px"><div><i data-lucide="scale" style="width:34px;height:34px;margin:0 auto 8px"></i><p>Pilih tiket dari antrean untuk mulai inspeksi dan timbang.</p></div></div>`; icons(); return; }
+  el.innerHTML=`<div class="flex flex-wrap items-center justify-between gap-2"><h3 style="font-size:18px;font-weight:800">Inspeksi <span class="mono">${d.id}</span></h3>${typeBadge(d.type)}</div>
+  <p class="t-muted" style="font-size:13.5px;margin-top:2px">${esc(d.user)} · ${esc(d.point)} · estimasi ${kgf(d.est)}</p>
+  <div style="margin-top:14px"><span class="label">Checklist QC penerimaan</span><div class="grid sm:grid-cols-2 gap-2">${QC_INTAKE.map((q,k)=>`<label class="check"><input type="checkbox" data-icheck="${k}" ${i.checks[k]?'checked':''}><span>${q}</span></label>`).join('')}</div></div>
+  <div class="grid grid-cols-2 gap-3" style="margin-top:14px"><div><label class="label" for="i-net">Berat bersih diterima (kg)</label><input id="i-net" class="input num-t" type="number" min="0" step="0.1" value="${i.net}"></div><div><label class="label" for="i-rej">Berat ditolak (kg)</label><input id="i-rej" class="input num-t" type="number" min="0" step="0.1" value="${i.rej}"></div></div>
+  <div class="panel" style="padding:14px;margin-top:14px" id="i-preview" aria-live="polite"></div>
+  <div class="flex flex-wrap gap-2" style="margin-top:14px"><button class="btn btn-primary" id="i-ok">Setujui dan masukkan ke lot</button><button class="btn btn-danger" id="i-no">Tolak seluruhnya</button></div>`;
+  updatePreview(); icons();
+}
+function updatePreview(){
+  const i=S.insp; if(!i) return; const d=S.deposits.find(x=>x.id===i.id); if(!d) return;
+  const all=i.checks.every(Boolean), net=i.net, ok=all&&net>0;
+  $('#i-preview').innerHTML=`<div class="flex flex-wrap justify-between gap-3"><span>Total ditimbang <b class="num-t">${kgf(net+i.rej)}</b></span><span>Tunai <b class="num-t">${rp(net*RATE[d.type].cash)}</b></span><span class="t-am">Poin <b class="num-t">${pts(d.type,net)}</b></span></div>${all?'':'<p class="t-red" style="font-size:12.5px;margin-top:6px">Semua poin checklist harus terpenuhi untuk menyetujui. Bila tidak, tolak seluruhnya atau pisahkan bagian yang bermasalah ke berat ditolak.</p>'}`;
+  $('#i-ok').disabled=!ok;
+}
+
+/* ---------- Render: Mitra ---------- */
+function renderMitra(){
+  const ls=S.lots.filter(l=>['Dikirim','Diterima Mitra','Selesai'].includes(l.status)&&(l.status!=='Selesai'||S.batches.some(b=>b.lotId===l.id))).slice().reverse();
+  $('#mitra-lots').innerHTML=ls.length?`<table><thead><tr><th>Lot</th><th>Resin</th><th>Berat</th><th>Sisa belum diproses</th><th>Status</th><th></th></tr></thead><tbody>${ls.map(l=>`<tr><td class="mono" style="font-weight:700">${l.id}</td><td>${typeBadge(l.type)}</td><td class="num-t">${kgf(l.kg)}</td><td class="num-t">${kgf(l.kg-l.used)}</td><td>${statusBadge(l.status)}</td><td>${l.status==='Dikirim'?`<button class="btn btn-primary btn-sm" data-recv="${l.id}">Konfirmasi terima</button>`:''}</td></tr>`).join('')}</tbody></table>`:empty('Belum ada kiriman. Minta petugas menandai lot siap kirim lalu mengirimnya ke mitra.');
+  const avail=S.lots.filter(l=>l.status==='Diterima Mitra');
+  const sel=$('#p-lot'), cur=sel.value;
+  sel.innerHTML=avail.length?avail.map(l=>`<option value="${l.id}">${l.id} · ${l.type} · sisa ${kgf(l.kg-l.used)}</option>`).join(''):'<option value="">Belum ada lot diterima</option>';
+  if(avail.some(l=>l.id===cur)) sel.value=cur;
+  updateLotInfo();
+  const bs=S.batches.slice().reverse();
+  $('#mitra-batches').innerHTML=`<table><thead><tr><th>Batch</th><th>Lot</th><th>Produk</th><th>Bahan</th><th>Jadi</th><th>Cacat</th><th>Status</th></tr></thead><tbody>${bs.map(b=>`<tr><td class="mono" style="font-weight:700">${b.id}</td><td class="mono">${b.lotId}</td><td>${b.product} ${typeBadge(b.type)}</td><td class="num-t">${kgf(b.kgIn)}</td><td class="num-t">${b.good}</td><td class="num-t">${b.def}</td><td>${statusBadge(b.status)}</td></tr>`).join('')}</tbody></table>`;
+}
+function updateLotInfo(){
+  const l=S.lots.find(x=>x.id===$('#p-lot').value);
+  $('#p-lot-info').textContent=l?`Resin ${l.type}. Maksimal ${kgf(l.kg-l.used)} dapat dilaporkan.`:'Konfirmasi penerimaan lot terlebih dahulu.';
+  updateYield();
+}
+function updateYield(){
+  const kg=parseFloat($('#p-kg').value)||0, g=parseInt($('#p-good').value)||0, df=parseInt($('#p-def').value)||0, pr=$('#p-prod').value;
+  const used=(g+df)*GRAM[pr]/1000;
+  const over=used>kg+1e-9;
+  $('#p-yield').innerHTML=`Perkiraan berat produk ${pr}: ${GRAM[pr]} g per pcs. Total ${g+df} pcs setara <b class="num-t">${kgf(used)}</b> dari ${kgf(kg)} bahan${kg>0?` (yield ${Math.round(used/kg*100)}%, sisanya sprue dan limbah proses)`:''}.${over?' <b class="t-red">Hasil melebihi berat bahan. Periksa kembali angkanya.</b>':''}`;
+}
+function renderQcMitra(){
+  $('#p-qc').innerHTML=QC_MITRA.map((q,k)=>`<label class="check"><input type="checkbox" data-mqc="${k}"><span>${q}</span></label>`).join('');
+}
+
+/* ---------- Render all ---------- */
+function renderAll(){
+  renderImpact(); renderWallet(); renderMyTickets(); renderProducts(); renderB2B(); renderAdmin(); renderMitra();
+  $('#badge-petugas').textContent=S.deposits.filter(d=>d.status==='Menunggu').length;
+  $('#badge-mitra').textContent=S.lots.filter(l=>l.status==='Dikirim').length+S.lots.filter(l=>l.status==='Diterima Mitra').length;
+  icons();
+}
+function setRole(r,noHash){
+  S.role=r;
+  ['masyarakat','petugas','mitra'].forEach(x=>{ $('#view-'+x).hidden=(x!==r); $('#tab-'+x).setAttribute('aria-selected',x===r); });
+  if(!noHash) history.replaceState(null,'','#'+r);
+  window.scrollTo({top:0}); icons();
+}
+
+/* ---------- Events ---------- */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-role],[data-resin],[data-cat],[data-qr],[data-trace],[data-buy],[data-inspect],[data-ready],[data-ship],[data-recv],[data-qcok],[data-qcno],[data-close],[data-prefill],#i-ok,#i-no');
+  if(!t) { return; }
+  if(t.dataset.close){ if(e.target===t||e.target.closest('[data-closebtn]')) closeModal(); return; }
+  if(t.dataset.role){ setRole(t.dataset.role); return; }
+  if(t.dataset.resin){ S.resin=+t.dataset.resin; renderResin(); return; }
+  if(t.dataset.prefill){ const r=$(`input[name="f-type"][value="${t.dataset.prefill}"]`); if(r){r.checked=true;renderEstimate();} return; }
+  if(t.dataset.cat){ S.cat=t.dataset.cat; $$('[data-cat]').forEach(b=>b.setAttribute('aria-selected',b.dataset.cat===S.cat)); $('#cat-b2c').hidden=S.cat!=='b2c'; $('#cat-b2b').hidden=S.cat!=='b2b'; return; }
+  if(t.dataset.qr){ showQr(S.deposits.find(d=>d.id===t.dataset.qr)); return; }
+  if(t.dataset.trace){ showTrace(PRODUCTS.find(p=>p.id===t.dataset.trace)); return; }
+  if(t.dataset.buy){ const p=PRODUCTS.find(x=>x.id===t.dataset.buy); if(stockOf(p)>0){ S.sold[p.id]=(S.sold[p.id]||0)+1; toast(`1 ${p.name} ditambahkan ke pesanan (simulasi)`); renderAll(); } return; }
+  if(t.dataset.inspect){ const d=S.deposits.find(x=>x.id===t.dataset.inspect); S.insp={id:d.id,checks:[false,false,false,false],net:d.est,rej:0}; renderInspection(); $('#inspection').scrollIntoView({behavior:'smooth',block:'nearest'}); return; }
+  if(t.dataset.ready){ const l=S.lots.find(x=>x.id===t.dataset.ready); l.status='Siap Kirim'; toast(`${l.id} ditandai siap kirim. Lot ditutup, tidak menerima tambahan.`); renderAll(); return; }
+  if(t.dataset.ship){ const l=S.lots.find(x=>x.id===t.dataset.ship); l.status='Dikirim'; toast(`${l.id} dikirim ke mitra produksi`); renderAll(); return; }
+  if(t.dataset.recv){ const l=S.lots.find(x=>x.id===t.dataset.recv); l.status='Diterima Mitra'; toast(`${l.id} diterima. Siap dilaporkan per batch.`); renderAll(); return; }
+  if(t.dataset.qcok){ const b=S.batches.find(x=>x.id===t.dataset.qcok); b.status='Lolos'; toast(`${b.id} lolos. ${b.good} ${b.product} masuk katalog.`); renderAll(); return; }
+  if(t.dataset.qcno){ const b=S.batches.find(x=>x.id===t.dataset.qcno); b.status='Ditolak (rework)'; toast(`${b.id} dikembalikan ke mitra untuk rework`); renderAll(); return; }
+  if(t.id==='i-ok'){
+    const i=S.insp; const d=S.deposits.find(x=>x.id===i.id);
+    if(!i.checks.every(Boolean)||i.net<=0) return;
+    approveDeposit(d,r2(i.net),r2(i.rej)); S.insp=null;
+    toast(`${d.id} disetujui: ${kgf(d.net)} masuk lot, ${esc(d.user)} dibayar ${rp(d.net*RATE[d.type].cash)} + ${pts(d.type,d.net)} poin`); renderAll(); return;
+  }
+  if(t.id==='i-no'){
+    const i=S.insp; const d=S.deposits.find(x=>x.id===i.id); d.status='Ditolak'; d.net=0; d.rej=d.est; S.insp=null; toast(`${d.id} ditolak seluruhnya`); renderAll(); return;
+  }
+});
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal(); });
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.matches('[data-icheck]')&&S.insp){ S.insp.checks[+t.dataset.icheck]=t.checked; updatePreview(); }
+});
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.id==='i-net'&&S.insp){ S.insp.net=Math.max(0,parseFloat(t.value)||0); updatePreview(); }
+  if(t.id==='i-rej'&&S.insp){ S.insp.rej=Math.max(0,parseFloat(t.value)||0); updatePreview(); }
+  if(['p-kg','p-good','p-def'].includes(t.id)) updateYield();
+  if(['b-prod','b-qty','b-logo'].includes(t.id)){ $('#b-logo-wrap').hidden=!$('#b-logo').checked; renderB2B(); }
+  if(t.id==='f-kg'||t.name==='f-type') renderEstimate();
+});
+$('#p-lot').addEventListener('change',updateLotInfo);
+$('#p-prod').addEventListener('change',updateYield);
+
+/* Form: setor */
+$('#deposit-form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const kg=parseFloat($('#f-kg').value);
+  if(!(kg>=0.5&&kg<=50)){ toast('Isi berat antara 0,5 dan 50 kg'); return; }
+  const d={id:'SRK-'+(S.seqDep++),user:S.me,point:$('#f-point').value,type:$('input[name="f-type"]:checked').value,est:kg,status:'Menunggu',date:today()};
+  S.deposits.push(d); renderAll(); showQr(d);
+});
+function showQr(d){
+  openModal(`<div class="flex items-center justify-between"><h3 style="font-size:18px;font-weight:800">Tiket QR setoran</h3><button class="btn btn-ghost btn-sm" data-close="1" data-closebtn="1" aria-label="Tutup"><i data-lucide="x" style="width:16px;height:16px"></i></button></div>
+  <div class="ticket" style="margin-top:14px;text-align:center"><div class="mono" style="font-size:22px;font-weight:800">${d.id}</div><div class="qrbox" style="margin-top:10px" id="qr-target"></div>
+  <div style="margin-top:12px;font-size:13.5px;text-align:left;display:grid;gap:4px"><div class="flex justify-between gap-3"><span class="t-muted">Pemasok</span><b>${esc(d.user)}</b></div><div class="flex justify-between gap-3"><span class="t-muted">Titik</span><b style="text-align:right">${esc(d.point)}</b></div><div class="flex justify-between gap-3"><span class="t-muted">Jenis</span><b>${RATE[d.type].label}</b></div><div class="flex justify-between gap-3"><span class="t-muted">Estimasi</span><b class="num-t">${kgf(d.est)}</b></div><div class="flex justify-between gap-3"><span class="t-muted">Estimasi tunai + poin</span><b class="num-t">${rp(d.est*RATE[d.type].cash)} + ${pts(d.type,d.est)}</b></div></div></div>
+  <p class="t-muted" style="font-size:12.5px;margin-top:12px">Tunjukkan QR ke petugas. Nilai akhir mengikuti berat bersih yang lolos inspeksi. Untuk mencoba alurnya, buka tab Petugas dan proses tiket ini.</p>
+  <div class="flex gap-2" style="margin-top:12px"><button class="btn btn-primary" data-go="petugas">Buka sebagai petugas</button><button class="btn btn-ghost" data-close="1" data-closebtn="1">Tutup</button></div>`);
+  const tgt=$('#qr-target');
+  const payload=`SIRKULA|${d.id}|${d.type}|${d.est}kg|${d.point}`;
+  try{ new QRCode(tgt,{text:payload,width:176,height:176,colorDark:'#0F172A',colorLight:'#FFFFFF'}); }catch(err){ tgt.innerHTML=`<div class="mono" style="padding:30px">${esc(payload)}</div>`; }
+}
+document.addEventListener('click',e=>{ const g=e.target.closest('[data-go]'); if(g){ closeModal(); setRole(g.dataset.go); } });
+
+function showTrace(p){
+  const bs=S.batches.filter(b=>b.status==='Lolos'&&b.product===p.product&&b.type===p.mat);
+  const body=bs.length?bs.map(b=>{
+    const lot=S.lots.find(l=>l.id===b.lotId);
+    return `<div class="panel" style="padding:14px;margin-top:10px;font-size:13.5px"><div class="flex justify-between gap-2"><b class="mono">${b.id}</b><span class="t-muted">${b.date}</span></div>
+    <div style="margin-top:6px;display:grid;gap:3px"><div>Bahan baku: ${typeBadge(b.type)} dari <span class="mono">${b.lotId}</span> (${kgf(b.kgIn)})</div><div>Hasil: ${b.good.toLocaleString('id-ID')} pcs lolos, ${b.def} cacat</div><div>Mitra produksi: CV Mitra Cetak Hijau (contoh)</div></div>
+    <div class="t-muted" style="margin-top:8px;font-size:12.5px;font-weight:600">Asal setoran pada lot</div>${(lot?lot.sources:[]).map(s=>`<div class="flex justify-between gap-3"><span>${esc(s.point)}</span><span class="num-t">${kgf(s.kg)}</span></div>`).join('')}</div>`;
+  }).join(''):empty('Belum ada batch yang lolos QC untuk produk ini. Batch pertama akan tampil di sini setelah mitra melapor dan petugas menyetujui.');
+  openModal(`<div class="flex items-center justify-between"><h3 style="font-size:18px;font-weight:800">Asal batch · ${esc(p.name)}</h3><button class="btn btn-ghost btn-sm" data-close="1" data-closebtn="1" aria-label="Tutup"><i data-lucide="x" style="width:16px;height:16px"></i></button></div><p class="t-muted" style="font-size:13px;margin-top:4px">Material ${p.mat}. Berikut batch yang menjadi stok produk ini.</p>${body}`);
+}
+
+/* Form: B2B */
+$('#b2b-form').addEventListener('submit',e=>{
+  e.preventDefault(); const x=b2bPrice();
+  if(x.qty<50){ toast('Minimal pesanan 50 pcs'); return; }
+  S.orders.push({id:'B2B-'+String(S.seqOrd++).padStart(3,'0'),name:$('#b-name').value.trim(),product:$('#b-prod').value,mat:$('#b-mat').value,qty:x.qty,logo:$('#b-logo').checked,total:x.total});
+  e.target.reset(); $('#b-logo-wrap').hidden=true; renderB2B(); toast('Permintaan penawaran terkirim (simulasi)');
+});
+
+/* Form: manual petugas */
+$('#manual-form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const d={id:'SRK-'+(S.seqDep++),user:$('#m-name').value.trim(),point:$('#m-point').value,type:$('#m-type').value,est:parseFloat($('#m-kg').value)||1,status:'Menunggu',date:today()};
+  S.deposits.push(d); S.insp={id:d.id,checks:[false,false,false,false],net:d.est,rej:0}; e.target.reset(); $('#manual-form').closest('details').open=false; renderAll();
+});
+
+/* Form: batch mitra */
+$('#batch-form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const lot=S.lots.find(l=>l.id===$('#p-lot').value);
+  if(!lot){ toast('Konfirmasi penerimaan lot terlebih dahulu'); return; }
+  const kg=r2(parseFloat($('#p-kg').value)||0), good=parseInt($('#p-good').value)||0, def=parseInt($('#p-def').value)||0, prod=$('#p-prod').value;
+  if(kg<=0){ toast('Isi berat bahan yang diproses'); return; }
+  if(kg>r2(lot.kg-lot.used)+1e-9){ toast(`Melebihi sisa lot (${kgf(lot.kg-lot.used)})`); return; }
+  if(good+def<=0){ toast('Isi jumlah produk jadi atau cacat'); return; }
+  if((good+def)*GRAM[prod]/1000>kg+1e-9){ toast('Berat produk melebihi berat bahan. Periksa angkanya.'); return; }
+  if(!$$('[data-mqc]').every(c=>c.checked)){ toast('Lengkapi seluruh checklist QC awal mitra'); return; }
+  if(!$('#p-waste').checked){ toast('Konfirmasi penanganan limbah pencucian'); return; }
+  const b={id:`BTH-2611-${String(S.seqBatch++).padStart(3,'0')}`,lotId:lot.id,type:lot.type,product:prod,kgIn:kg,good,def,status:'Menunggu QC Akhir',date:today()};
+  S.batches.push(b); lot.used=r2(lot.used+kg); if(lot.used>=lot.kg-1e-9) lot.status='Selesai';
+  e.target.reset(); renderQcMitra(); renderAll(); toast(`${b.id} dikirim ke SIRKULA untuk QC akhir`);
+});
+
+/* ---------- Init ---------- */
+$('#f-point').innerHTML=$('#m-point').innerHTML=POINTS.map(p=>`<option>${p}</option>`).join('');
+renderResin(); renderEstimate(); renderQcMitra(); renderAll();
+const h=(location.hash||'').slice(1);
+setRole(['masyarakat','petugas','mitra'].includes(h)?h:'masyarakat',true);
+window.addEventListener('hashchange',()=>{ const x=location.hash.slice(1); if(['masyarakat','petugas','mitra'].includes(x)&&x!==S.role) setRole(x,true); });
+// Anchor links inside Masyarakat view must not hijack role routing
+$$('a[href^="#"]').forEach(a=>{ const id=a.getAttribute('href').slice(1); if(!['masyarakat','petugas','mitra'].includes(id)){ a.addEventListener('click',ev=>{ ev.preventDefault(); const el=document.getElementById(id); if(el) el.scrollIntoView({behavior:'smooth'}); }); } });
+})();
+</script>
+
+</body></html>
